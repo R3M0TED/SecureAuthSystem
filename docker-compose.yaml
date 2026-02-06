@@ -1,0 +1,75 @@
+version: "3.9"
+
+services:
+  redis:
+    image: redis:7
+    container_name: redis
+    ports:
+      - "6379:6379"
+    command: >
+      redis-server
+      --appendonly yes
+      --maxmemory 256mb
+      --maxmemory-policy volatile-ttl
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+
+  db:
+    image: postgres:15
+    container_name: auth_db
+    restart: always
+    environment:
+      POSTGRES_USER: db_user
+      POSTGRES_PASSWORD: db_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  auth-service:
+    build:
+      context: ./Server 
+      dockerfile: Dockerfile
+    container_name: auth-service
+    ports:
+      - "5185:8080"
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+
+      JWT__SECRETKEY: k8f9vG2Xq1L5rT7mZ4pD3sH6wB0yN1cV
+      JWT__ISSUER: AuthSystem
+      JWT__AUDIENCE: AuthSystem
+      JWT__EXPIRATIONMINUTES: 120
+      AUTHSERVICE__AUTHEXPIRYMINUTES: 5
+      AUTHSERVICE__REFRESHEXPIRYMINUTES: 30
+      AUTHSERVICE__REFRESHTOKENSIZE: 32
+      DB__DEFAULTCONNECTION: "Host=db;Database=auth_db;Username=db_user;Password=db_pass"
+    depends_on:
+      - redis
+      - db
+    restart: unless-stopped
+
+  next-app:
+    build:
+      context: ./Client
+      dockerfile: Dockerfile
+    container_name: next-app
+    ports:
+      - "3000:3000"
+    environment:
+      NEXTAUTH_SECRET: 6f3c6c4b9f4d8c27a1dce52fbb0c3e8f4d192b9f6a3df1e2b74c0fca35b98167
+      NEXTAUTH_URL: http://localhost:3000
+      AUTHENTICATION_SERVICE_HOST: http://auth-service:8080
+
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    depends_on:
+      - redis
+      - auth-service
+    restart: unless-stopped
+
+volumes:
+  redis-data:
+  db_data:

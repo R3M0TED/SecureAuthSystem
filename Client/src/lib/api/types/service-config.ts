@@ -1,4 +1,4 @@
-export type ServiceType = "authentication" | "core";
+export type ServiceType = "authentication";
 
 export class ServiceConfig {
   private readonly serviceUrls: Record<ServiceType, string>;
@@ -6,11 +6,13 @@ export class ServiceConfig {
   constructor() {
     this.serviceUrls = {
       authentication: this.getRequiredEnvVar("AUTHENTICATION_SERVICE_HOST"),
-      core: this.getRequiredEnvVar("CORE_SERVICE_HOST"),
     };
   }
 
-  public GetServiceUrl(serviceType: ServiceType) {
+  public GetServiceUrl(serviceType?: ServiceType) {
+    if (!serviceType) {
+      throw new Error("An invalid service type was provided.");
+    }
     return this.serviceUrls[serviceType];
   }
 

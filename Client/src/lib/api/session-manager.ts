@@ -9,7 +9,7 @@ export type Session = {
 
 export async function saveRedisSession(sessionId: string, session: Session) {
 const now = Date.now();
-const ttlSeconds = Math.floor((session.refreshExpiresAt - now) / 1000) + 5; // 5s buffer
+const ttlSeconds = Math.floor((session.refreshExpiresAt - now) / 1000) + 5;
   if (ttlSeconds <= 0) {
     return;
   }

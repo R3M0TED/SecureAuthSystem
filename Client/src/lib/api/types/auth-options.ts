@@ -1,4 +1,3 @@
-// lib/api/types/auth-options.ts
 import { AuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import { serverApiPost } from "@/lib/api/helpers/server-api-methods";

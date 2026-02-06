@@ -51,10 +51,10 @@ export async function serverApiDelete<T extends BaseResponseDto>(
 
 export async function serverApiPatch<T extends BaseResponseDto, U = undefined>(
   endpoint: string,
-  body?: U, // body is now optional
+  body?: U,
   options?: ApiOptions
 ): Promise<T> {
-  const url = `${serviceConfig.GetServiceUrl(options?.service ?? "core")}${endpoint}`;
+  const url = `${serviceConfig.GetServiceUrl(options?.service)}${endpoint}`;
   const headers = await buildHeaders(options?.auth ?? true);
 
   const fetchOptions: RequestInit = {

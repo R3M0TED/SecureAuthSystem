@@ -51,12 +51,10 @@ async function handleClientResponse<T extends BaseResponseDto>(
 
     let body: T = {} as T;
 
-    // Only try parsing JSON if there is a body and it's JSON
     if (contentType?.includes("application/json")) {
       try {
         body = await res.json();
       } catch {
-        // If parsing fails, leave body as empty object
         body = {} as T;
       }
     }

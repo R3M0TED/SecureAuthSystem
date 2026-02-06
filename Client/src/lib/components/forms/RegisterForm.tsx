@@ -51,7 +51,7 @@ const stageFields: Record<number, StageField[]> = {
     },
   ],
   2: [
-    { name: "email", placeholder: "Email", max: 40, autoComplete: "username" }, // use username for email
+    { name: "email", placeholder: "Email", max: 40, autoComplete: "username" }, 
   ],
   3: [
     {
