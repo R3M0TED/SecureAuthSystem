@@ -1,0 +1,26 @@
+export type ServiceType = "authentication" | "core";
+
+export class ServiceConfig {
+  private readonly serviceUrls: Record<ServiceType, string>;
+
+  constructor() {
+    this.serviceUrls = {
+      authentication: this.getRequiredEnvVar("AUTHENTICATION_SERVICE_HOST"),
+      core: this.getRequiredEnvVar("CORE_SERVICE_HOST"),
+    };
+  }
+
+  public GetServiceUrl(serviceType: ServiceType) {
+    return this.serviceUrls[serviceType];
+  }
+
+  private getRequiredEnvVar(name: string) {
+    const value = process.env[name];
+
+    if (value === undefined) {
+      throw new Error(`Missing environment variable: ${name}`);
+    }
+
+    return value;
+  }
+}
