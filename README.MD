@@ -124,8 +124,8 @@ Descriptions
 
 DB__DEFAULTCONNECTION=Host=db;Database=auth_db;Username=db_user;Password=db_pass  
 JWT__SECRETKEY=your_jwt_secret  
-JWT__ISSUER=TestFluxServer  
-JWT__AUDIENCE=TestFluxClient  
+JWT__ISSUER=your_issuer  
+JWT__AUDIENCE=your_audience  
 
 ---
 
